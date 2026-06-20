@@ -1,0 +1,622 @@
+:root {
+  --txtcolor: #040F43;
+  --ewy-gap: 12px !important;
+  --nav-top-h: 54px;
+}
+
+@media (max-width: 768px) {
+  .ewy-container.lightTheme .ewy-sidebar .ewynav-menu-wrapper .ewynav-main-menu .ewynav-menu-item .ewynav-menu-link i {
+    color: var(--primary) !important;
+  }
+  .ewy-container .ewy-navbar {
+    background-color: var(--primary) !important;
+    border-bottom: 2px solid #e6e6e6;
+  }
+  .ewy-container .ewy-navbar .ewy-logo {
+    min-width: fit-content;
+  }
+  .ewy-container .ewy-navbar .menuButtons {
+    padding-left: 20px;
+  }
+  .ewy-container .ewy-navbar .menuButtons i {
+    color: #fff;
+  }
+  .ewy-container .ewy-navbar .ewy-navbar-content {
+    justify-content: flex-end;
+    padding: 5px;
+  }
+  .ewy-container .ewy-navbar .ewy-navbar-content .ewy-navbar-left .ewy-sidebarlanguage .language-switch {
+    background-image: linear-gradient(0deg, #fff, #f3f5f8) !important;
+    border: none !important;
+    box-shadow: 8px 8px 20px 0 rgba(55, 99, 170, 0.1);
+    border-radius: 4px;
+  }
+  .ewy-container .ewy-navbar .ewy-navbar-content .ewy-navbar-right {
+    flex: 0;
+    margin-left: 16px;
+  }
+  .ewy-container .ewy-navbar .ewy-navbar-content .ewy-navbar-right .ewy-user-info {
+    padding-right: 15px;
+  }
+  .ewy-container .ewy-navbar .ewy-navbar-content .ewy-navbar-right .ewy-user-info .avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    background: #cccccc !important;
+  }
+  .ewy-container .menu-menu-icon {
+    width: fit-content;
+    height: 32px;
+    cursor: pointer;
+  }
+  .ewy-container .menu-menu-icon .menu-btn {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+  }
+  .ewy-container .menu-menu-icon .menu-btn i {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background-color: #fff;
+    border-radius: 3px;
+    -webkit-transition: all 0.3s;
+    -moz-transition: all 0.3s;
+    -o-transition: all 0.3s;
+    transition: all 0.3s;
+  }
+  .ewy-container .menu-menu-icon .menu-btn.close i:nth-child(1) {
+    -webkit-transform: translateY(8px) rotate(45deg);
+    -moz-transform: translateY(8px) rotate(45deg);
+    -o-transform: translateY(8px) rotate(45deg);
+    transform: translateY(8px) rotate(45deg);
+  }
+  .ewy-container .menu-menu-icon .menu-btn.close i:nth-child(2) {
+    opacity: 0;
+  }
+  .ewy-container .menu-menu-icon .menu-btn.close i:nth-child(3) {
+    -webkit-transform: translateY(-8px) rotate(-45deg);
+    -moz-transform: translateY(-8px) rotate(-45deg);
+    -o-transform: translateY(-8px) rotate(-45deg);
+    transform: translateY(-8px) rotate(-45deg);
+  }
+  .ewy-container .ewy-sidebar {
+    left: -300px;
+    opacity: 0;
+  }
+  .ewy-container .ewy-sidebar .ewynav-menu-wrapper {
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.06);
+  }
+  .ewy-container .ewy-sidebar .ewy-sidebar-footer {
+    left: -300px;
+    opacity: 0;
+  }
+  .ewy-container .ewy-sidebar.isswitch {
+    left: 0;
+    opacity: 1;
+  }
+  .ewy-container .ewy-sidebar.isswitch .ewy-sidebar-footer {
+    left: 0;
+    opacity: 1;
+  }
+  .ewy-container .ewy-container-fluid {
+    margin-left: 0;
+    width: 100%;
+  }
+  .ewy-container .ewy-main-content {
+    margin-left: 0;
+  }
+  .ewy-container .ewy-main-content .ewy-content {
+    padding: 20px 12px;
+  }
+  .ewy-flex-container {
+    display: flex;
+    flex-direction: column;
+  }
+  .ewy-content .userInformation-xs1 {
+    gap: 0;
+  }
+  .ewy-content .userInformation-xs2 {
+    gap: 12px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+  }
+  .ewy-content .opened-xs1 {
+    flex-direction: column;
+  }
+  .ewy-content .opened-xs2 {
+    width: 100%;
+  }
+  .ewy-content .earnCommission .earnCommission-content .earnCommission-offers {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .ewy-content .earnCommission .earnCommission-content .earnCommission-offers .offer-item {
+    width: 100%;
+  }
+  .ewy-content .newsInformation .newsInformation-list .list_item:nth-child(n+4) a:before {
+    content: "";
+    background: linear-gradient(1turn, var(--primary), #f3f5f8);
+  }
+  .ewy-content.Product-table .operationButtons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .ewy-content.Product-table .operationButtons > * {
+    flex-basis: 100%;
+  }
+  .ewy-content.Product-table .operationButtons > .btn, .ewy-content.Product-table .operationButtons > .dropdown.bootstrap-select.show-tick {
+    flex-basis: calc(33.333% - 10px);
+    margin-right: 10px;
+  }
+  .ewy-content.Product-table .operationButtons > a.btn:first-child, .ewy-content.Product-table .operationButtons > .dropdown.bootstrap-select.show-tick:first-of-type {
+    flex-basis: auto;
+    flex-grow: 1;
+  }
+  .ewy-content.Product-table .operationButtons > a.btn:nth-child(1), .ewy-content.Product-table .operationButtons > div:nth-child(2) {
+    flex-basis: auto;
+    flex-grow: 1;
+  }
+  .ewy-content.Product-table .operationButtons > :nth-child(3n+3) {
+    margin-right: 0;
+  }
+  .ewy-content.Product-table .operationButtons > :nth-child(n+3) {
+    flex-basis: calc(33.333% - 10px);
+  }
+  .ewy-content.Product-table .operationButtons > :nth-child(3n+4) {
+    margin-right: 0;
+  }
+  .ewy-content.Product-table .table-responsive {
+    background: transparent;
+    overflow-x: hidden;
+    box-shadow: none;
+  }
+  .ewy-content.Product-table .server-area {
+    height: max-content;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    background: transparent;
+    margin-bottom: 10px;
+  }
+  .ewy-content.Product-table .server-area .server-area-item {
+    width: 100%;
+    height: 38px;
+    padding: 0 20px;
+    border-bottom: 1px solid #e5e5e5;
+    border-right: 1px solid #e5e5e5;
+    justify-content: flex-start;
+    background: #fff;
+  }
+  .ewy-content.Product-table .server-area .server-area-item:nth-child(1), .ewy-content.Product-table .server-area .server-area-item:nth-child(2) {
+    border-top: 1px solid #e5e5e5;
+  }
+  .ewy-content.Product-table .server-area .server-area-item:before {
+    display: none;
+  }
+  .ewy-content.Product-table .server-area .server-area-item.active {
+    background: #e7eaef;
+  }
+  .ewy-content.Product-table .server-area .server-area-item.active * {
+    color: var(--primary);
+  }
+  .ewy-content .ewy-step ol {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .ewy-content .ewy-step ol .step-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .ewy-content .ewy-step ol .step-item .step-arrow {
+    margin: 10px 0 0 26px;
+  }
+  .ewy-content .ewy-step ol .step-item .step-arrow:before {
+    display: inline-block;
+    transform: rotate(90deg);
+  }
+  .ewy-content .selectDepartment .selectDepartment-content .selectDepartment-row {
+    grid-template-columns: repeat(1, 1fr);
+    gap: 10px;
+  }
+  .ewy-content .workOrderContent.ewy-card {
+    padding: 20px 0px;
+  }
+  .ewy-content .workOrderList .workOrderTitle {
+    max-width: 500px;
+  }
+  .ewy-content .workOrderList .workOrderTitle a p {
+    max-width: 500px;
+  }
+  .ewy-content .user-newscenter .new-center .new-center-title {
+    font-size: 18px;
+  }
+  .ewy-content .api-manage-top .api-manage-top-item .flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ewy-content .api-manage-top .api-manage-top-item {
+    height: max-content;
+    min-height: 102px;
+    min-width: 100%;
+    margin-right: 0;
+  }
+  .ewy-content .details-userInformation .details-userInfo {
+    padding: 16px 0 30px;
+  }
+  .ewy-content .workviewticket .workviewticket-head .d-flex {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ewy-content .workviewticket .chat-container .user {
+    margin-left: 0;
+  }
+  .ewy-content .workviewticket .chat-container .admin {
+    margin-right: 0;
+  }
+  .ewy-content .workviewticket #ticketReplyContainer .col-lg-3.col-xs-6 {
+    margin-bottom: 10px;
+  }
+  .ewy-content .rechargePage .payment-options {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .ewy-content .rechargePage .payment-options .payment-option {
+    margin: 0;
+    width: 100%;
+  }
+  .ewy-content .rechargePage .input-ewy-group {
+    flex-direction: row;
+    justify-content: flex-start;
+    width: 100%;
+  }
+  .ewy-content .rechargePage .input-ewy-group .input {
+    flex: 1;
+    width: 100%;
+  }
+  .ewy-content .tabs_table .table .messageTitle, .ewy-content .tabs_table .table .system_operation_details, .ewy-content .tabs_table .table .operation_details {
+    max-width: 500px;
+    min-width: 300px;
+  }
+  .ewy-content .tabs_table .tablemsg .table-footer {
+    padding: 0;
+  }
+  .ewy-content .tabs_table .tablemsg .table-footer .table-pagination {
+    align-items: flex-start;
+  }
+  .ewy-content .ewy-tabs-card-bak {
+    background: transparent;
+    box-shadow: none;
+  }
+  .ewy-content .ewy-tabs-card-bak .ewy-tabs {
+    height: max-content;
+    display: grid;
+    background: transparent;
+    grid-template-columns: repeat(2, 1fr);
+    margin-bottom: 10px;
+  }
+  .ewy-content .ewy-tabs-card-bak .ewy-tabs .ewy-tabs-item {
+    width: 100%;
+    height: 45px;
+    padding: 0 20px;
+    border-bottom: 1px solid #e5e5e5;
+    border-left: 1px solid #e5e5e5;
+    border-right: 1px solid #e5e5e5;
+    justify-content: flex-start;
+    background: #fff;
+  }
+  .ewy-content .ewy-tabs-card-bak .ewy-tabs .ewy-tabs-item:nth-child(1), .ewy-content .ewy-tabs-card-bak .ewy-tabs .ewy-tabs-item:nth-child(2) {
+    border-top: 1px solid #e5e5e5;
+  }
+  .ewy-content .ewy-tabs-card-bak .ewy-tabs .ewy-tabs-item:before {
+    display: none;
+  }
+  .ewy-content .ewy-tabs-card-bak .ewy-tabs .ewy-tabs-item.active {
+    background: #e7eaef;
+    box-shadow: none;
+  }
+  .ewy-content .ewy-tabs-card-bak .ewy-tabs .ewy-tabs-item.active * {
+    color: var(--primary);
+  }
+  .ewy-content .ewy-tabs-card-bak .card-body {
+    padding: 0px;
+  }
+  .ewy-content .ewy-tabs-card {
+    position: relative;
+    box-shadow: none;
+    margin-bottom: 10px;
+  }
+  .ewy-content .ewy-tabs-card .ewy-tabs {
+    background: #fff;
+    padding-right: 45px;
+    height: 40px;
+    border-bottom: 1px solid #e5e5e5;
+  }
+  .ewy-content .ewy-tabs-card .ewy-tabs .ewy-tabs-item {
+    width: fit-content;
+    min-width: 100px;
+  }
+  .ewy-content .ewy-tabs-card .ewy-tabs .ewy-tabs-item:last-of-type:before {
+    display: none;
+  }
+  .ewy-content .ewy-tabs-card .ewy-tabs .ewy-tabs-item.active {
+    background: var(--primary);
+  }
+  .ewy-content .ewy-tabs-card .ewy-tabs .ewy-tabs-item.active span {
+    color: #fff;
+  }
+  .ewy-content .ewy-tabs-card .tabs-dropbtn {
+    width: 40px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 40px;
+    height: 40px;
+    border: none;
+    cursor: pointer;
+    position: absolute;
+    right: 0;
+    box-shadow: -3px 0px 2px 0px rgba(0, 0, 0, 0.05);
+  }
+  .ewy-content .ewy-tabs-card .tabs-dropbtn i {
+    display: inline-block;
+    transform: rotate(90deg);
+    color: #000;
+  }
+  .ewy-content .ewy-tabs-card .tabs-dropbtn i:hover {
+    color: var(--primary);
+  }
+  .ewy-content .ewy-tabs-card .tabs-dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #fff;
+    box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+    z-index: 9;
+    right: 0;
+    top: 48px;
+    width: 200px;
+  }
+  .ewy-content .ewy-tabs-card .tabs-dropdown-content .ewy-tabs-item {
+    min-width: 100%;
+    padding: 14px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+  }
+  .ewy-flex-66, .ewy-flex-33, .ewy-flex-30, .ewy-flex-70, .ewy-flex-80, .ewy-flex-75,
+  .ewy-flex-50, .ewy-flex-40, .ewy-flex-25, .ewy-flex-20, .ewy-flex-10 {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+  .ewy-row {
+    gap: 0;
+    flex-direction: column;
+  }
+  #screenModal .bootstrap-select:not([class*=col-]):not([class*=form-control]):not(.input-group-btn) {
+    width: 100%;
+  }
+  #screenModal .dropdown-toggle.btn-default {
+    border-color: #ced4da !important;
+  }
+  .productList_page {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 18px;
+  }
+  .productList_page .productList_page_pus {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 4px;
+  }
+  .productList_page .productList_page_pus i {
+    color: #999;
+  }
+  .productList_page .productList_page_pus p {
+    color: #999;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .productList_page .productList_page_search i {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+  .productList_page .productList_page_screen i {
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .ewy-table-footer-m {
+    background: #fff;
+    padding: 20px;
+  }
+  .ewy-table-footer-m .dropdown-toggle.btn-default {
+    border-color: #e1e6f0 !important;
+  }
+  .productTable_m {
+    gap: 6px;
+    min-height: calc(100vh - var(--nav-top-h) - var(--nav-top-h-page) - 70px);
+  }
+  .productTable_m .service-card {
+    background: #fff;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+  .productTable_m .service-card:last-child {
+    margin-bottom: 0;
+  }
+  .productTable_m .service-card .service-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 20px 0;
+    padding-bottom: 20px;
+    justify-content: space-between;
+    border-bottom: 1px solid #e1e6f0;
+  }
+  .productTable_m .service-card .service-card-header .instanceInformation-m {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+  .productTable_m .service-card .service-card-header .instanceInformation-m img {
+    margin-top: 4px;
+  }
+  .productTable_m .service-card .service-card-header .instanceInformation-m .service-name {
+    font-weight: 500;
+    color: var(--txtcolor);
+    font-size: 16px;
+    margin-bottom: 4px;
+    display: block;
+  }
+  .productTable_m .service-card .service-card-header .instanceInformation-m .service-domain {
+    color: #999;
+    font-size: 14px;
+    display: flex;
+    white-space: nowrap;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+  }
+  .productTable_m .service-card .service-card-header .instanceInformation-m .productstate-m {
+    font-size: 14px;
+  }
+  .productTable_m .service-card .service-card-header .instanceInformation-m .productstate-m.t-suspended, .productTable_m .service-card .service-card-header .instanceInformation-m .productstate-m.t-fraud {
+    color: var(--danger);
+  }
+  .productTable_m .service-card .service-card-header .instanceInformation-m .productstate-m.t-active {
+    color: #34c38f;
+  }
+  .productTable_m .service-card .service-card-header .instanceInformation-m .productstate-m.t-pending {
+    color: var(--warning);
+  }
+  .productTable_m .service-card .service-card-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px 20px 14px;
+  }
+  .productTable_m .service-card .instance-state {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding-right: 5px;
+    position: relative;
+  }
+  .productTable_m .service-card .instance-state:after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 10px;
+    background: #e1e6f0;
+  }
+  .productTable_m .service-card .service-detail {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 10px 0;
+    gap: 20px;
+  }
+  .productTable_m .service-card .service-detail:last-child {
+    border-bottom: none;
+  }
+  .productTable_m .service-card .service-detail .label {
+    font-weight: 400;
+    color: #999;
+    min-width: 70px;
+  }
+  .productTable_m .service-card .service-detail > div {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .productTable_m .service-card .service-detail .expirationReminder {
+    font-size: 14px;
+  }
+  .productTable_m .service-card .service-detail .service-billing .automatic-renewal {
+    color: #d3d3d3;
+  }
+  .productTable_m .service-card .service-detail .status-text {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .productTable_m .table-pagination-m {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+    margin-bottom: 10px;
+  }
+  .productTable_m .table-pagination-m .bootstrap-select:not([class*=col-]):not([class*=form-control]):not(.input-group-btn) {
+    width: 80px;
+  }
+  .cloudServer-head .bottomConsole {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: max-content;
+    padding: 10px;
+    background: #fff;
+    box-shadow: 0px 2px 4px 0px rgb(0, 0, 0);
+  }
+  .cloudServer-head .bottomConsole .machineInformation {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin: 10px 0 8px;
+    flex-direction: column;
+  }
+  .cloudServer-head .bottomConsole .machineInformation .Information-content {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .cloudServer-head .bottomConsole .machineInformation .instanceInformation-itme {
+    display: grid;
+    margin-top: 0;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 10px;
+  }
+  .ewy-servicedetail .cloudServer .example-left .instanceInformation .instanceInformation-row .instanceInformation-itme.controlArea {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+    gap: 8px;
+  }
+  .usageInformation .ll-flex {
+    display: flex;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 16px;
+  }
+  .usageInformation .progress.w-75 {
+    width: 100% !important;
+  }
+  #moduleResetPass .justify-content-end, #moduleDcimCloudRescueForceDiv .justify-content-end, #moduleReinstall .justify-content-end, #moduleDcimCloudRescue .justify-content-end {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+  #modalRenew .form-group .text-right {
+    text-align: left !important;
+  }
+}
+
+/*# sourceMappingURL=mobileEnd.css.map */
