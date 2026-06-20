@@ -11,9 +11,11 @@
   --color-text-secondary: #A0AEC0;
   --radius: 0.8rem;
   --transition: 0.3s ease;
+  /* Background gradient variables (customizable via settings page) */
+  --bg-start: #0A1F44;
+  --bg-end: #001F5B;
 }
-body {
-  background: linear-gradient(135deg, #0A1F44, #001F5B);
+  background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
   color: var(--color-text-primary);
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
@@ -50,3 +52,90 @@ header, .footer {
 .btn:hover{background:#2A9DFF;}
 @media (max-width:768px){.grid{grid-template-columns:repeat(2,1fr);}}
 @media (max-width:480px){.grid{grid-template-columns:1fr;}}
+
+/* ----- Dark mode support ----- */
+body.dark-theme {
+  --color-primary: #0B0C1D;
+  --color-primary-light: #1A1E33;
+  --color-primary-accent: #5A9EFF;
+  --color-glass: rgba(11,12,29,0.55);
+  --color-text-primary: #E0E6F1;
+  --color-text-secondary: #A0AEC0;
+  background: linear-gradient(135deg, var(--bg-start, #0B0C1D), var(--bg-end, #0A1F44));
+}
+
+.theme-toggle {
+  background: none;
+  border: none;
+  color: var(--color-text-primary);
+  font-size: 1.2rem;
+  cursor: pointer;
+  margin-left: 0.8rem;
+}
+
+/* ----- Settings form ----- */
+.theme-settings-form {
+  max-width: 480px;
+  margin: 2rem auto;
+  background: var(--color-glass);
+  backdrop-filter: blur(8px);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+.theme-settings-form .form-group {
+  margin-bottom: 1rem;
+}
+.theme-settings-form label {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--color-text-secondary);
+}
+.theme-settings-form input[type="color"] {
+  width: 100%;
+  height: 2.5rem;
+  border: none;
+  cursor: pointer;
+}
+.theme-settings-form .form-actions {
+  text-align: right;
+  margin-top: 1rem;
+}
+
+/* ----- Mobile navigation drawer ----- */
+#mobileDrawer {
+  position: fixed;
+  top: 0;
+  left: -260px; /* hidden off‑canvas */
+  width: 240px;
+  height: 100vh;
+  background: var(--color-primary);
+  box-shadow: 2px 0 8px rgba(0,0,0,0.3);
+  transition: left 0.3s ease;
+  z-index: 1000;
+  padding-top: 4rem;
+}
+#mobileDrawer.open { left: 0; }
+#mobileDrawer .mobile-nav a {
+  display: block;
+  padding: 0.9rem 1.2rem;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+#mobileDrawer .mobile-nav a:hover { background: var(--color-primary-light); }
+#mobileNavToggle {
+  background: none;
+  border: none;
+  color: var(--color-text-primary);
+  font-size: 1.4rem;
+  cursor: pointer;
+  margin-left: 0.8rem;
+  display: none; /* hidden on desktop */
+}
+
+/* Show mobile toggle on small screens */
+@media (max-width: 768px) {
+  #mobileNavToggle { display: inline-block; }
+  .nav { display: none; }
+}

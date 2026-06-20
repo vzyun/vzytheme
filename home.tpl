@@ -18,5 +18,17 @@
       <div class="tag">↑ {$finance.month_growth|default:'0%'} 环比</div>
     </article>
   </section>
-</div>
+  <!-- 财务趋势图 -->
+  <section class="chart-section">
+    <canvas id="financeChart" height="200"></canvas>
+    <script>
+      // 示例数据，正式环境请由后端返回 chartData 对象
+      const chartData = {
+        labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+        values: [1200,1350,1500,1600,1550,1700,1800]
+      };
+      renderFinanceChart(chartData);
+    </script>
+  </section>
+  </div>
 {include file="footer.tpl"}
