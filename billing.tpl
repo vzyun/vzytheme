@@ -1,18 +1,226 @@
-{tagdata name="userInfo,setting,billing" /}
-{include file="header.tpl"}
-<div class="main-content">
-  <h2 class="page-title">账单中心</h2>
-  <section class="grid">
-    {foreach $billing as $bill}
-    <article class="cube-tile">
-      <div class="title">{$bill.title}</div>
-      <div class="value">¥ {$bill.amount|default:'0.00'}</div>
-      <div class="tag">{$bill.status}</div>
-    </article>
-    {/foreach}
-    {if empty($billing)}
-    <p class="empty-state">暂无账单记录。</p>
-    {/if}
-  </section>
-</div>
-{include file="footer.tpl"}
+{include file="includes/tablestyle"}
+
+{include file="includes/deleteConfirm"}
+<div class="ewy-flex-column">
+    <div class="tabs_table ewy-flex-100">
+        <div class="ewy-tabs-card">
+            <div class="ewy-tabs prevent billingUrl">
+                <a class="ewy-tabs-item {if $Get.status == ''}active{/if}" value="">
+                    <span>{$Lang.whole}</span>
+                </a>
+                <a class="ewy-tabs-item {if $Get.status == 'Unpaid'}active{/if}" value="Unpaid">
+                    <span>{$Lang.unpaid}</span>
+                </a>
+                <a class="ewy-tabs-item {if $Get.status == 'Paid'}active{/if}" value="Paid">
+                    <span>{$Lang.paid}</span>
+                </a>
+                <a class="ewy-tabs-item {if $Get.status == 'Cancelled'}active{/if}" value="Cancelled">
+                    <span>{$Lang.cancelled}</span>
+                </a>
+                <a class="ewy-tabs-item {if $Get.status == 'Refunded'}active{/if}" value="Refunded">
+                    <span>{$Lang.refunded}</span>
+                </a>
+            </div>
+            <div class="card-body">
+                <form action="combinebilling">
+                    <div class="table-container">
+                        <div class="table-responsive">
+                            <table class="table tablelist">
+                                <colgroup>
+                                    <col>
+                                    <col width="15%">
+                                    <col>
+                                    <col>
+                                    <col>
+                                    <col>
+                                    <col>
+                                    <col>
+                                </colgroup>
+                                <thead class="bg-light">
+                                <tr>
+                                    <th class="checkbox">
+                                        <div class="custom-control custom-checkbox mb-3">
+
+                                            <input type="checkbox" name="headCheckbox" onchange="headCheckboxAll(this)"
+                                                   class="custom-control-input" id="customCheck">
+                                            <label class="custom-control-label" for="customCheck"></label>
+                                        </div>
+                                    </th>
+                                    <th class="pointer" prop="id">
+                                        <span>{$Lang.bill_no}</span>
+                                        <span class="text-black-50 d-inline-flex flex-column justify-content-center ml-1 offset-3">
+									<i class="bx bx-caret-up"></i>
+									<i class="bx bx-caret-down"></i>
+								</span>
+                                    </th>
+                                    <th>
+                                        <span>{$Lang.type}</span>
+                                    </th>
+                                    <th class="pointer" prop="subtotal">
+                                        <span>{$Lang.amount_money}</span>
+                                        <span class="text-black-50 d-inline-flex flex-column justify-content-center ml-1 offset-3">
+									<i class="bx bx-caret-up"></i>
+									<i class="bx bx-caret-down"></i>
+								</span>
+                                    </th>
+                                    <th class="pointer" prop="paid_time">
+                                        <span>{$Lang.payment_time}</span>
+                                        <span class="text-black-50 d-inline-flex flex-column justify-content-center ml-1 offset-3">
+									<i class="bx bx-caret-up"></i>
+									<i class="bx bx-caret-down"></i>
+								</span>
+                                    </th>
+                                    <th class="pointer" prop="payment_zh">
+                                        <span>{$Lang.payment_zh}</span>
+                                    </th>
+                                    <th class="pointer" prop="due_time">
+                                        <span>{$Lang.overdue_time}</span>
+                                        <span class="text-black-50 d-inline-flex flex-column justify-content-center ml-1 offset-3">
+									<i class="bx bx-caret-up"></i>
+									<i class="bx bx-caret-down"></i>
+								</span>
+                                    </th>
+                                    <th class="pointer" prop="status">
+                                        <span>{$Lang.state}</span>
+                                        <span class="text-black-50 d-inline-flex flex-column justify-content-center ml-1 offset-3">
+									<i class="bx bx-caret-up"></i>
+									<i class="bx bx-caret-down"></i>
+								</span>
+                                    </th>
+                                    <th width="180px">{$Lang.operating}</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                {if $Billing}
+                                    {foreach $Billing as $index => $bill}
+                                        <tr>
+                                            <td>
+                                                <div class="custom-control custom-checkbox mb-3">
+                                                    <!-- xue 直接在复选框里写name value  改错了莫怪 -->
+                                                    <input type="checkbox" class="custom-control-input row-checkbox"
+                                                           onclick="rowCheckbox(this)" id="customCheck{$bill.id}"
+                                                           data-name="ids[{$index}]" name="ids[{$index}]"
+                                                           data-value="{$bill.id}" value="{$bill.id}">
+                                                    <label class="custom-control-label"
+                                                           for="customCheck{$bill.id}"></label>
+                                                </div>
+                                            </td>
+                                            <td><a href="viewbilling?id={$bill.id}"><span
+                                                            class="badge badge-light"># {$bill.id}</span></a></td>
+                                            <td>{$bill.type_zh}</td>
+                                            <td>{$bill.subtotal}</td>
+                                            <td>{if $bill.paid_time}{$bill.paid_time|date="Y-m-d H:i"}{else}-{/if}</td>
+                                            <td>{if $bill.payment_zh}{$bill.payment_zh}{else}-{/if}</td>
+                                            <td>{if $bill.due_time}{$bill.due_time|date="Y-m-d H:i"}{else}-{/if}</td>
+                                            <td>
+                                                <span class="status badge status-{$bill.status|strtolower}">{$bill.status_zh.name}</span>
+                                            </td>
+                                            <td>
+                                                <a href="viewbilling?id={$bill.id}" class="text-success mr-2"><i
+                                                            class="fas fa-eye"></i> {$Lang.see}</a>
+                                                {if $bill.status == 'Unpaid'}
+                                                    <a href="javascript: payamount({$bill.id});"
+                                                       class="text-primary mr-2"><i
+                                                                class="fas fa-check-circle"></i> {$Lang.payment}</a>
+                                                    <a href="javascript: deleteConfirm('invoices', '{$Lang.delete_bill}', '{$Lang.want_delete_the_bill}', {id: {$bill.id}, token: '{$Token}'});"
+                                                       class="text-danger"><i
+                                                                class="fas fa-times-circle"></i> {$Lang.delete}
+                                                    </a>
+                                                {/if}
+                                            </td>
+                                        </tr>
+                                    {/foreach}
+                                {else}
+                                    <tr>
+                                        <td colspan="8">
+                                            <div class="no-data">{$Lang.nothing}</div>
+                                        </td>
+                                    </tr>
+                                {/if}
+                                </tbody>
+                            </table>
+                        </div>
+                        <!-- 表单底部调用开始 -->
+                        <div class="table-footer">
+                            <div class="table-tools ">
+                                <button class="btn btn-primary mr-1 " disabled id="readBtn"
+                                        type="submit">{$Lang.consolidated_payment}</button>
+                                <span id="pay-combine">{$Lang.you_have}{$Count}{$Lang.paid_total}{$Total_money}{$Lang.element}<span>
+                            </div>
+                            <div class="table-pagination">
+                                <div class="table-pageinfo mr-2">
+                                    <span>{$Lang.common} {$Total} {$Lang.strips}</span>
+                                    <span class="mx-2">
+              {$Lang.each_page}
+              <select name="" id="limitSel">
+                <option value="10" {if $Limit==10}selected{/if}>10</option>
+                <option value="15" {if $Limit==15}selected{/if}>15</option>
+                <option value="20" {if $Limit==20}selected{/if}>20</option>
+                <option value="50" {if $Limit==50}selected{/if}>50</option>
+                <option value="100" {if $Limit==100}selected{/if}>100</option>
+              </select>
+              {$Lang.strips}
+            </span>
+                                </div>
+                                <ul class="pagination pagination-sm">
+                                    {$Pages}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    {include file="includes/paymodal"}
+
+
+    <script>
+        var _url = '';
+        var status = '{$Think.get.status}'
+        // 排序
+        $('.bg-light .pointer').on('click', function () {
+            var sort = '{$Think.get.sort}'
+            location.href = 'billing?status={$Think.get.status}&sort=' + (sort == 'desc' ? 'asc' : 'desc') + '&orderby=' + $(this).attr('prop') + '&page={$Think.get.page}&limit={$Think.get.limit}'
+        })
+        //排序样式
+        changeStyle()
+
+        function changeStyle() {
+            $('.bg-light th.pointer').children().children().css('color', 'rgba(0, 0, 0, 0.1)')
+            var sort = '{$Think.get.sort}'
+            let orderby = '{$Think.get.orderby}'
+            let index,
+                n
+            if (orderby === 'id') {
+                n = 0
+            } else if (orderby === 'subtotal') {
+                n = 1
+            } else if (orderby === 'paid_time') {
+                n = 2
+            } else if (orderby === 'due_time') {
+                n = 3
+            } else if (orderby === 'status') {
+                n = 4
+            }
+            if (sort === 'desc') {
+                index = 1 + 2 * n
+            } else if (sort === 'asc') {
+                index = 0 + 2 * n
+            }
+            $('.bg-light th.pointer').children().children().eq(index).css('color', 'rgba(0, 0, 0, 0.8)')
+        }
+
+
+        // 每页数量选择改变
+        $('#limitSel').on('change', function () {
+            location.href = '/billing?keywords={$Think.get.keywords}&sort={$Think.get.sort}&orderby={$Think.get.orderby}&page=1&limit=' + $('#limitSel').val()
+
+        })
+
+        $('.billingUrl .ewy-tabs-item').on('click', function () {
+            location.href = '/billing?status=' + $(this).attr('value') + '&sort={$Think.get.sort}&orderby={$Think.get.orderby}&page=1&limit={$Think.get.limit}'
+        })
+    </script>
+    <script src="/themes/clientarea/default/assets/js/billing.js?v={$Ver}"></script>

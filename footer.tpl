@@ -1,15 +1,22 @@
-<!-- vzytheme footer -->
-<footer class="site-footer">
-  <div class="footer-left">&copy; 2026 VzyTheme. All Rights Reserved.</div>
-  <div class="footer-right">
-    <a href="/clientarea/terms">服务条款</a> |
-    <a href="/clientarea/privacy">隐私政策</a>
-  </div>
-</footer>
+{if $TplName != 'login' && $TplName != 'register' && $TplName != 'pwreset' && $TplName != 'bind' && $TplName != 'loginaccesstoken' }
+    </div>
+    </div>
+    </div>
+    {if $CustomDepot.bottomCopyright}
+        <div class="ewy-footer-Copyright">
+            <div class="copyright {$CustomDepot.bottomTextAlign|default='right'}">
+                <p>{$CustomDepot.bottomText}</p>
+            </div>
+        </div>
+    {/if}
+{/if}
+<script src="/themes/clientarea/default/assets/js/app.js?v={$Ver}"></script>
+{php}$hooks=hook('client_area_footer_output');{/php}
+{if $hooks}
+    {foreach $hooks as $item}
+        {$item}
+    {/foreach}
+{/if}
 </body>
+
 </html>
-<!-- Content Security Policy (allow only self, style, script from CDN) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data:; font-src 'self' https://cdn.jsdelivr.net; connect-src 'self';">
-<!-- Chart.js CDN -->
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="script.js"></script>
